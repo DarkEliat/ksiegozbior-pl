@@ -1,4 +1,15 @@
 .LeftSideMenuToggleButton {
+  display: grid;
+  place-items: center;
+
+  line-height: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 6vh;
+  margin: 10px;
+
+  cursor: pointer;
+
+  border: none;
+  background-color: aqua;
   font-weight: bold;
-  padding-bottom: 13%;
 }

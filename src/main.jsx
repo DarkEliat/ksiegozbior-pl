@@ -1,10 +1,15 @@
-import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './index.css';
+import { StrictMode } from 'react';
+
+import { GlobalContextProvider } from './components/GlobalContext';
 import App from './App.jsx';
+
+import './index.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <GlobalContextProvider>
+      <App />
+    </GlobalContextProvider>
   </StrictMode>
 );

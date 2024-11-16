@@ -1,4 +1,6 @@
+import './LeftSideMenu.css';
+
 export default function LeftSideMenu()
 {
-  return <div>LeftSideMenu</div>;
+  return <div id="LeftSideMenu">LeftSideMenu</div>;
 }

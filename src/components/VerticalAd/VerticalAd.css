@@ -1,0 +1,7 @@
+#VerticalAd {
+  flex: 1;
+
+  min-width: fit-content;
+  max-width: 10vw;
+  background-color:darkviolet;
+}

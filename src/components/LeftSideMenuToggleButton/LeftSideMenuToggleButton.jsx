@@ -1,21 +1,20 @@
-import propTypes from 'prop-types';
+import { useContext } from 'react';
+
+import { GlobalContext } from '../GlobalContext';
 
 import './LeftSideMenuToggleButton.css';
 
-export default function LeftSideMenuToggleButton({ menuVisibilityNow, setMenuVisibility })
+export default function LeftSideMenuToggleButton()
 {
+  const { menuVisible, setMenuVisible } = useContext(GlobalContext);
+
   return (
-    <button className="LeftSideMenuToggleButton" onClick={() => setMenuVisibility(!menuVisibilityNow)}>
-      ————
+    <button className="LeftSideMenuToggleButton" onClick={() => setMenuVisible(!menuVisible)}>
+      ———
       <br />
-      ————
+      ———
       <br />
-      ————
+      ———
     </button>
   );
 }
-
-LeftSideMenuToggleButton.propTypes = {
-  menuVisibilityNow: propTypes.bool.isRequired,
-  setMenuVisibility: propTypes.func.isRequired,
-};

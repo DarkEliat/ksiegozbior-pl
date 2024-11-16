@@ -1,4 +1,6 @@
+import './Footer.css';
+
 export default function Footer()
 {
-  return <div id="Footer">Footer</div>;
+  return <footer id="Footer">Footer</footer>;
 }

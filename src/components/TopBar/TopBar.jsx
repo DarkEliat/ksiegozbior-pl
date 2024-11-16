@@ -1,16 +1,16 @@
-import propTypes from 'prop-types';
-
 import LeftSideMenuToggleButton from '../LeftSideMenuToggleButton';
 import Logo from '../Logo';
 import SearchBar from '../SearchBar';
 import BasketButton from '../BasketButton';
 import ProfileButton from '../ProfileButton';
 
-export default function TopBar({ menuVisibilityNow, setMenuVisibility })
+import './TopBar.css';
+
+export default function TopBar()
 {
   return (
     <div id="TopBar">
-      <LeftSideMenuToggleButton menuVisibilityNow={menuVisibilityNow} setMenuVisibility={setMenuVisibility} />
+      <LeftSideMenuToggleButton />
       <Logo />
       <SearchBar />
       <BasketButton />
@@ -18,8 +18,3 @@ export default function TopBar({ menuVisibilityNow, setMenuVisibility })
     </div>
   );
 }
-
-TopBar.propTypes = {
-  menuVisibilityNow: propTypes.bool.isRequired,
-  setMenuVisibility: propTypes.func.isRequired,
-};

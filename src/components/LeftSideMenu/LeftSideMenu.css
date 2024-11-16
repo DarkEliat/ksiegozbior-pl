@@ -1,0 +1,8 @@
+#LeftSideMenu {
+  flex: 1;
+
+  min-width: fit-content;
+  max-width: 15vw;
+
+  background-color: brown;
+}

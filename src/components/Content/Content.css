@@ -1,0 +1,7 @@
+.Content {
+  flex: 1;
+
+  min-width: fit-content;
+  width: 70vw;
+  background-color: chocolate;
+}

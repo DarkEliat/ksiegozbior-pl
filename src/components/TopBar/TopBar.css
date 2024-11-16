@@ -1,3 +1,15 @@
 #TopBar {
-  flex: 1;
+  flex: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 1vw;
+
+  width: 98vw;
+  max-width: 98vw;
+  min-height: fit-content;
+
+  background-color: rgb(84, 84, 84);
 }
