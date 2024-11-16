@@ -1,0 +1,9 @@
+{
+  "plugins": ["prettier-plugin-brace-style"],
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "braceStyle": "allman",
+  "printWidth": 120
+}
