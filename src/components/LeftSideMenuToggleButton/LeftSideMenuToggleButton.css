@@ -9,7 +9,13 @@
 
   cursor: pointer;
 
-  border: none;
+  border-style: solid;
+  border-color: black;
+  border-width: px;
+  border-radius: 10px;
+
   background-color: aqua;
-  font-weight: bold;
+
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-weight: bolder;
 }

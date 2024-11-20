@@ -1,0 +1,14 @@
+#ProfileButton {
+  color: black;
+  font-weight: bold;
+  font-size: 25px;
+}
+
+:has(> #ProfileButton) {
+  color: black;
+  text-decoration: none;
+}
+
+:has(> #ProfileButton):hover {
+  text-decoration: underline;
+}

@@ -5,4 +5,16 @@
   max-width: 15vw;
 
   background-color: brown;
+  text-align: left;
+  font-size: 25px;
+}
+
+#LeftSideMenu a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+#LeftSideMenu a:hover {
+  text-decoration: underline;
 }

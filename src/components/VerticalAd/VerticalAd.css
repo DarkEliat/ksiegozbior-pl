@@ -1,7 +1,15 @@
 #VerticalAd {
   flex: 1;
 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
   min-width: fit-content;
   max-width: 10vw;
-  background-color:darkviolet;
+
+  background-color: darkviolet;
+
+  font-size: 30px;
+  font-weight: bold;
 }

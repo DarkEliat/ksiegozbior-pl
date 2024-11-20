@@ -9,12 +9,12 @@ import './TopBar.css';
 export default function TopBar()
 {
   return (
-    <div id="TopBar">
+    <header id="TopBar">
       <LeftSideMenuToggleButton />
       <Logo />
       <SearchBar />
       <BasketButton />
       <ProfileButton />
-    </div>
+    </header>
   );
 }

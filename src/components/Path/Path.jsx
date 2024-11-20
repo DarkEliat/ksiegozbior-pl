@@ -1,6 +1,4 @@
-const Path = () =>
+export default function Path()
 {
   return <div>Path</div>;
-};
-
-export default Path;
+}

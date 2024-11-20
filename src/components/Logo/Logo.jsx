@@ -1,6 +1,12 @@
-const Logo = () =>
-{
-  return <div>Logo</div>;
-};
+import { Link } from 'react-router-dom';
 
-export default Logo;
+import './Logo.css';
+
+export default function Logo()
+{
+  return (
+    <Link to="/">
+      <div id="Logo">Logo</div>
+    </Link>
+  );
+}

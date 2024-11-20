@@ -1,6 +1,6 @@
-const SearchBar = () =>
-{
-  return <div>SearchBar</div>;
-};
+import './SearchBar.css';
 
-export default SearchBar;
+export default function SearchBar()
+{
+  return <input id="SearchBar" name="SearchBar" value="SearchBar" />;
+}

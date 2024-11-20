@@ -1,0 +1,14 @@
+#BasketButton {
+  color: black;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+:has(> #BasketButton) {
+  color: black;
+  text-decoration: none;
+}
+
+:has(> #BasketButton):hover {
+  text-decoration: underline;
+}

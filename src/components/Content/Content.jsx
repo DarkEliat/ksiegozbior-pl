@@ -1,10 +1,12 @@
+import propTypes from 'prop-types';
+
 import './Content.css';
 
 export default function Content({ children })
 {
-  return <div className="Content">{children}</div>;
+  return <main className="Content">{children}</main>;
 }
 
 Content.propTypes = {
-  children: null,
+  children: propTypes.node,
 };
