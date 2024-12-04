@@ -1,20 +1,23 @@
 import { useContext } from 'react';
 
-import { GlobalContext } from '../GlobalContext';
+import { IconButton } from '@chakra-ui/react';
+import { VscThreeBars } from 'react-icons/vsc';
 
-import './LeftSideMenuToggleButton.css';
+import { GlobalContext } from '../GlobalContext';
 
 export default function LeftSideMenuToggleButton()
 {
   const { menuVisible, setMenuVisible } = useContext(GlobalContext);
 
   return (
-    <button className="LeftSideMenuToggleButton" onClick={() => setMenuVisible(!menuVisible)}>
-      ———
-      <br />
-      ———
-      <br />
-      ———
-    </button>
+    <IconButton
+      colorPalette="teal"
+      size="2xl"
+      variant="outline"
+      onClick={() => setMenuVisible(!menuVisible)}
+      aria-label="Left Side Menu Button"
+    >
+      <VscThreeBars />
+    </IconButton>
   );
 }

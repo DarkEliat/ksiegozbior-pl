@@ -1,10 +1,14 @@
-import propTypes from 'prop-types';
+import { Box } from '@chakra-ui/react';
 
-import './Content.css';
+import propTypes from 'prop-types';
 
 export default function Content({ children })
 {
-  return <main className="Content">{children}</main>;
+  return (
+    <Box as="main" flex={1} alignContent="center" alignItems="center">
+      {children}
+    </Box>
+  );
 }
 
 Content.propTypes = {

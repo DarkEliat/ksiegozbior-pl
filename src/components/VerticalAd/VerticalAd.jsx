@@ -1,8 +1,6 @@
-import './VerticalAd.css';
+import { Box } from '@chakra-ui/react';
 
-const VerticalAd = () =>
+export default function VerticalAd()
 {
-  return <div id="VerticalAd">VerticalAd</div>;
-};
-
-export default VerticalAd;
+  return <Box alignSelf="center" width="120px" height="600px" border="solid 1px black">VerticalAd</Box>;
+}

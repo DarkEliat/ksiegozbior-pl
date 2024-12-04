@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 
-import './Logo.css';
+import { Box, Image } from '@chakra-ui/react';
 
 export default function Logo()
 {
   return (
     <Link to="/">
-      <div id="Logo">Logo</div>
+        <Image src="src/assets/LOGO.png" maxHeight={'50px'} />
     </Link>
   );
 }
