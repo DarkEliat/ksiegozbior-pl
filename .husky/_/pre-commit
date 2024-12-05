@@ -1,0 +1,9 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+read -p "Do you want to run ESLint and Prettier? (y/n): " yn
+case $yn in
+    [Yy]*) npm run lint-staged ;;
+    [Nn]*) echo "Skipped linting." ;;
+    *) echo "Invalid response. Aborting." && exit 1 ;;
+esac

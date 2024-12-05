@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { IconButton } from '@chakra-ui/react';
-import { BiSolidUser } from "react-icons/bi";
+import { BiSolidUser } from 'react-icons/bi';
 
 export default function ProfileButton()
 {

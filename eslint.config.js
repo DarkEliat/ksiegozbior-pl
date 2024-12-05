@@ -7,7 +7,7 @@ import prettier from 'eslint-plugin-prettier';
 import prettierConfig from 'eslint-config-prettier';
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', 'build', 'public', 'node_modules', '*.config.js'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -62,5 +62,14 @@ export default [
       'prettier/prettier': 'off',
     },
   },
+
+  {
+    files: ['src/components/ui/**/*.js', 'src/components/ui/**/*.jsx'],
+    rules: {
+      'react/prop-types': 'off',
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+
   prettierConfig,
 ];

@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   build: {
-    outDir: 'build', // Zmień nazwę folderu wyjściowego
+    outDir: 'build', // Change name of production output directory
   },
+  publicDir: 'public', // Content of this directory will be copied to the root of the output directory
 });
