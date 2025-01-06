@@ -5,5 +5,7 @@
   "tabWidth": 2,
   "trailingComma": "es5",
   "braceStyle": "allman",
-  "printWidth": 120
+  "singleStatementBlock": false,
+  "printWidth": 120,
+  "arrowParens": "avoid"
 }

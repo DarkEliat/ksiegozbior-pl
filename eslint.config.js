@@ -49,6 +49,7 @@ export default [
           ExportDeclaration: { multiline: true, minProperties: 4 },
         },
       ],
+      curly: ['error', 'multi-or-nest'], // Usuwanie zbędnych klamerek
       'comma-dangle': [
         'error',
         {
