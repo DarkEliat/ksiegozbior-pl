@@ -8,6 +8,7 @@ import './App.css';
 
 const BasketPage = lazy(() => import('./components/pages/Basket'));
 const BookPage = lazy(() => import('./components/pages/Book'));
+const BookCategoriesPage = lazy(() => import('./components/pages/BookCategories'));
 const ContactPage = lazy(() => import('./components/pages/Contact'));
 const HomePage = lazy(() => import('./components/pages/Home'));
 const LoginPage = lazy(() => import('./components/pages/Login'));
@@ -29,6 +30,7 @@ export default function App()
             <Route path="/home" element={<HomePage />} />
             <Route path="/basket" element={<BasketPage />} />
             <Route path="/book" element={<BookPage />} />
+            <Route path="/book-categories" element={<BookCategoriesPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />

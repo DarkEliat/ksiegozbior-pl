@@ -1,4 +1,4 @@
-import { collection, addDoc, getDocs, updateDoc, doc, deleteDoc } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, where, updateDoc, doc, deleteDoc } from 'firebase/firestore';
 import { db } from '../config/firebase';
 
 export async function addBook(title, author, price, stock)
@@ -66,4 +66,29 @@ export async function deleteBook(bookId)
 {
   await deleteDoc(doc(db, 'books', bookId));
   console.log('Książka została usunięta.');
+}
+
+export async function getBooksByCategory(category)
+{
+  if (!category)
+  {
+    throw new Error('Category is required');
+  }
+
+  try
+  {
+    const q = query(collection(db, 'books'), where('category', '==', category));
+    const querySnapshot = await getDocs(q);
+    const books = [];
+    querySnapshot.forEach(doc =>
+    {
+      books.push({ id: doc.id, ...doc.data() });
+    });
+    return books;
+  }
+  catch (e)
+  {
+    console.error('Błąd podczas pobierania dokumentów: ', e);
+    throw e;
+  }
 }
