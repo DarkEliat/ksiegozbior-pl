@@ -1,8 +1,9 @@
-import { RatingGroup } from '@chakra-ui/react'
-import * as React from 'react'
+import { RatingGroup } from '@chakra-ui/react';
+import * as React from 'react';
 
-export const Rating = React.forwardRef(function Rating(props, ref) {
-  const { icon, count = 5, label, ...rest } = props
+export const Rating = React.forwardRef(function Rating(props, ref)
+{
+  const { icon, count = 5, label, ...rest } = props;
   return (
     <RatingGroup.Root ref={ref} count={count} {...rest}>
       {label && <RatingGroup.Label>{label}</RatingGroup.Label>}
@@ -15,5 +16,5 @@ export const Rating = React.forwardRef(function Rating(props, ref) {
         ))}
       </RatingGroup.Control>
     </RatingGroup.Root>
-  )
-})
+  );
+});

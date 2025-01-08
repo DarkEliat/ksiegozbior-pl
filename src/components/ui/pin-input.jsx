@@ -1,8 +1,9 @@
-import { PinInput as ChakraPinInput, Group } from '@chakra-ui/react'
-import * as React from 'react'
+import { PinInput as ChakraPinInput, Group } from '@chakra-ui/react';
+import * as React from 'react';
 
-export const PinInput = React.forwardRef(function PinInput(props, ref) {
-  const { count = 4, inputProps, rootRef, attached, ...rest } = props
+export const PinInput = React.forwardRef(function PinInput(props, ref)
+{
+  const { count = 4, inputProps, rootRef, attached, ...rest } = props;
   return (
     <ChakraPinInput.Root ref={rootRef} {...rest}>
       <ChakraPinInput.HiddenInput ref={ref} {...inputProps} />
@@ -14,5 +15,5 @@ export const PinInput = React.forwardRef(function PinInput(props, ref) {
         </Group>
       </ChakraPinInput.Control>
     </ChakraPinInput.Root>
-  )
-})
+  );
+});

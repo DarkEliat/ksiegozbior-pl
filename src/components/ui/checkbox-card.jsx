@@ -1,7 +1,8 @@
-import { CheckboxCard as ChakraCheckboxCard } from '@chakra-ui/react'
-import * as React from 'react'
+import { CheckboxCard as ChakraCheckboxCard } from '@chakra-ui/react';
+import * as React from 'react';
 
-export const CheckboxCard = React.forwardRef(function CheckboxCard(props, ref) {
+export const CheckboxCard = React.forwardRef(function CheckboxCard(props, ref)
+{
   const {
     inputProps,
     label,
@@ -11,10 +12,10 @@ export const CheckboxCard = React.forwardRef(function CheckboxCard(props, ref) {
     indicator = <ChakraCheckboxCard.Indicator />,
     indicatorPlacement = 'end',
     ...rest
-  } = props
+  } = props;
 
-  const hasContent = label || description || icon
-  const ContentWrapper = indicator ? ChakraCheckboxCard.Content : React.Fragment
+  const hasContent = label || description || icon;
+  const ContentWrapper = indicator ? ChakraCheckboxCard.Content : React.Fragment;
 
   return (
     <ChakraCheckboxCard.Root {...rest}>
@@ -24,14 +25,8 @@ export const CheckboxCard = React.forwardRef(function CheckboxCard(props, ref) {
         {hasContent && (
           <ContentWrapper>
             {icon}
-            {label && (
-              <ChakraCheckboxCard.Label>{label}</ChakraCheckboxCard.Label>
-            )}
-            {description && (
-              <ChakraCheckboxCard.Description>
-                {description}
-              </ChakraCheckboxCard.Description>
-            )}
+            {label && <ChakraCheckboxCard.Label>{label}</ChakraCheckboxCard.Label>}
+            {description && <ChakraCheckboxCard.Description>{description}</ChakraCheckboxCard.Description>}
             {indicatorPlacement === 'inside' && indicator}
           </ContentWrapper>
         )}
@@ -39,7 +34,7 @@ export const CheckboxCard = React.forwardRef(function CheckboxCard(props, ref) {
       </ChakraCheckboxCard.Control>
       {addon && <ChakraCheckboxCard.Addon>{addon}</ChakraCheckboxCard.Addon>}
     </ChakraCheckboxCard.Root>
-  )
-})
+  );
+});
 
-export const CheckboxCardIndicator = ChakraCheckboxCard.Indicator
+export const CheckboxCardIndicator = ChakraCheckboxCard.Indicator;

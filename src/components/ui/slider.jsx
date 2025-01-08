@@ -47,23 +47,17 @@ export const Slider = React.forwardRef(function Slider(props, ref)
   const marks = _optionalChain([
     marksProp,
     'optionalAccess',
-    (_2) => _2.map,
+    _2 => _2.map,
     'call',
-    (_3) =>
-      _3((mark) =>
+    _3 =>
+      _3(mark =>
       {
         if (typeof mark === 'number') return { value: mark, label: undefined };
         return mark;
       }),
   ]);
 
-  const hasMarkLabel = !!_optionalChain([
-    marks,
-    'optionalAccess',
-    (_4) => _4.some,
-    'call',
-    (_5) => _5((mark) => mark.label),
-  ]);
+  const hasMarkLabel = !!_optionalChain([marks, 'optionalAccess', _4 => _4.some, 'call', _5 => _5(mark => mark.label)]);
 
   return (
     <ChakraSlider.Root ref={ref} thumbAlignment="center" {...rest}>
@@ -102,7 +96,7 @@ function SliderThumbs(props)
 const SliderMarks = React.forwardRef(function SliderMarks(props, ref)
 {
   const { marks } = props;
-  if (!_optionalChain([marks, 'optionalAccess', (_6) => _6.length])) return null;
+  if (!_optionalChain([marks, 'optionalAccess', _6 => _6.length])) return null;
 
   return (
     <ChakraSlider.MarkerGroup ref={ref}>

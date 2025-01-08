@@ -13,7 +13,7 @@ export default function ProfileButton()
   useEffect(() =>
   {
     setIsAuthenticated(!!auth.currentUser);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [auth.currentUser]);
 
   return (
