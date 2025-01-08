@@ -2,7 +2,7 @@ import { Box, Flex, Heading, IconButton, Image, Spacer, Tabs, Text } from '@chak
 
 import { SlBasket } from 'react-icons/sl';
 
-import BookCard from '../../BookCard/BookCard';
+import BookCard from '@components/BookCard';
 
 export default function Book()
 {

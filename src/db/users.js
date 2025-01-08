@@ -1,5 +1,4 @@
-import { db } from '../config/firebase';
-import { collection, addDoc, getDocs, doc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { collection, getDocs, doc, updateDoc, deleteDoc, getDoc, setDoc } from 'firebase/firestore';
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -9,37 +8,44 @@ import {
   signInWithPopup,
 } from 'firebase/auth';
 
+import { db } from '@config/firebase';
+
 const auth = getAuth();
 const usersCollection = 'users';
 
-export async function createUserWithEmail(email, password, userData)
+export async function createUserWithEmail(userData)
 {
-  if (!email || !password || !userData)
-  {
-    throw new Error('Email, password and user data are required');
-  }
-
   try
   {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    if (!userData.login || !userData.email || !userData.password || !userData)
+      throw new Error('Email, password and user data are required');
+
+    const userCredential = await createUserWithEmailAndPassword(auth, userData.email, userData.password);
     const user = userCredential.user;
+
     console.log('Rejestracja udana, UID:', user.uid);
 
     // Zapis danych użytkownika w Firestore
-    await addDoc(collection(db, usersCollection), {
+    await setDoc(doc(db, usersCollection, user.uid), {
       uid: user.uid,
-      email: email,
-      displayName: userData.displayName || '',
-      role: userData.role || 'user', // Domyślnie zwykły użytkownik
+      email: userData.email,
+      login: userData.login || '',
+      role: 'user', // Domyślnie zwykły użytkownik
+      firstName: userData.firstName || '',
+      lastName: userData.lastName || '',
+      address: {
+        street: userData.street || '',
+        buildingNo: userData.buildingNo || '',
+        apartmentNo: userData.apartmentNo || '',
+        postcode: userData.postcode || '',
+        city: userData.city || '',
+      },
       createdAt: new Date(),
     });
-
-    return user;
   }
   catch (error)
   {
     console.error('Błąd podczas rejestracji:', error);
-    throw error;
   }
 }
 
@@ -50,12 +56,10 @@ export async function loginWithEmail(email, password)
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
     console.log('Zalogowano użytkownika:', user.email);
-    return user;
   }
   catch (error)
   {
-    console.error('Błąd podczas logowania:', error);
-    throw error;
+    console.warn('Błąd podczas logowania:', error);
   }
 }
 
@@ -68,6 +72,7 @@ export async function loginWithGoogle()
     const user = userCredential.user;
 
     console.log('Zalogowano użytkownika Google:', user.displayName);
+    const [firstName, lastName] = user.displayName.split(' ');
 
     // Sprawdzenie, czy użytkownik istnieje już w Firestore
     const existingUsers = await getDocs(collection(db, usersCollection));
@@ -75,13 +80,13 @@ export async function loginWithGoogle()
 
     if (!userExists)
     {
-      // Dodanie użytkownika, jeśli nie istnieje
-      await addDoc(collection(db, usersCollection), {
+      await setDoc(doc(db, usersCollection, user.uid), {
         uid: user.uid,
         email: user.email,
-        displayName: user.displayName || '',
         photoURL: user.photoURL || '',
         role: 'user',
+        firstName: firstName || '',
+        lastName: lastName || '',
         createdAt: new Date(),
       });
     }
@@ -91,7 +96,6 @@ export async function loginWithGoogle()
   catch (error)
   {
     console.error('Błąd podczas logowania Google:', error);
-    throw error;
   }
 }
 
@@ -105,7 +109,29 @@ export async function logoutUser()
   catch (error)
   {
     console.error('Błąd podczas wylogowania:', error);
-    throw error;
+  }
+}
+
+export async function getUser(userId)
+{
+  try
+  {
+    const userDocRef = doc(db, usersCollection, userId); // Referencja do dokumentu
+    console.log('Pobieranie użytkownika:', userId);
+    console.log('Referencja:', userDocRef);
+
+    const userSnapshot = await getDoc(userDocRef); // Pobranie dokumentu
+
+    if (userSnapshot.exists())
+    {
+      console.log('Pobrano użytkownika:', userSnapshot.data());
+      return userSnapshot.data();
+    }
+    else throw new Error('Użytkownik nie istnieje');
+  }
+  catch (error)
+  {
+    console.warn('Błąd podczas pobierania użytkownika:', error);
   }
 }
 
@@ -124,7 +150,6 @@ export async function getAllUsers()
   catch (error)
   {
     console.error('Błąd podczas pobierania użytkowników:', error);
-    throw error;
   }
 }
 
@@ -139,7 +164,6 @@ export async function updateUser(userId, updatedData)
   catch (error)
   {
     console.error('Błąd podczas aktualizacji użytkownika:', error);
-    throw error;
   }
 }
 
@@ -153,6 +177,5 @@ export async function deleteUser(userId)
   catch (error)
   {
     console.error('Błąd podczas usuwania użytkownika:', error);
-    throw error;
   }
 }

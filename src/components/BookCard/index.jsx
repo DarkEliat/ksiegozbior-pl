@@ -1,1 +1,1 @@
-export { defualt } from './BookCard';
+export { default } from './BookCard';

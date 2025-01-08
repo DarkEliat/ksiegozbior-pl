@@ -1,7 +1,11 @@
-import { Button } from '../../ui/button';
-import { Field } from '../../ui/field';
-import { Heading, Input, Stack } from '@chakra-ui/react';
 import { useForm } from 'react-hook-form';
+import { Link } from 'react-router-dom';
+import { Box, Heading, Input, Stack, Text } from '@chakra-ui/react';
+
+import { Button } from '@components/ui/button';
+import { Field } from '@components/ui/field';
+
+import { loginWithEmail, loginWithGoogle } from '@db/users';
 
 export default function Login()
 {
@@ -11,24 +15,32 @@ export default function Login()
     formState: { errors },
   } = useForm();
 
-  const onSubmit = handleSubmit((data) => console.log(data));
+  const onSubmit_LoginWithEmail = handleSubmit(async ({ email, password }) => await loginWithEmail(email, password));
+  const onSubmit_LoginWithGoogle = async () => await loginWithGoogle();
 
   return (
     <form>
       <Stack gap="4" align="flex-start" maxWidth="sm">
         <Heading size="5xl">Logowanie</Heading>
 
-        <Field label="Login:" invalid={!!errors.login} errorText={errors.login?.message}>
-          <Input {...register('login', { required: 'Login jest wymagany' })} variant="outline" />
+        <Field label="E-mail:" invalid={!!errors.email} errorText={errors.email?.message}>
+          <Input {...register('email', { required: 'E-mail jest wymagany' })} variant="outline" />
         </Field>
 
         <Field label="Hasło:" invalid={!!errors.password} errorText={errors.password?.message}>
           <Input {...register('password', { required: 'Hasło jest wymagane' })} variant="outline" type="password" />
         </Field>
 
-        <Button type="submit" onClick={onSubmit}>
-          Zaloguj się!
-        </Button>
+        <Button onClick={onSubmit_LoginWithEmail}>Zaloguj się!</Button>
+
+        <Text>
+          Nie masz konta?{' '}
+          <Box as="span" color="blue.500" fontWeight="bold" textDecoration="underline" _hover={{ color: 'blue.700' }}>
+            <Link to="/register">Zarejestruj się z użyciem maila!</Link>
+          </Box>
+        </Text>
+
+        <Button onClick={onSubmit_LoginWithGoogle}>Zaloguj się za pomocą Google</Button>
       </Stack>
     </form>
   );

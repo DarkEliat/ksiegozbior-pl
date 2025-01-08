@@ -3,15 +3,15 @@ import { Outlet } from 'react-router-dom';
 
 import { Container, Flex } from '@chakra-ui/react';
 
-import { GlobalContext } from '../GlobalContext';
-import NavBar from '../NavBar';
-import MainContainer from '../MainContainer';
-import LeftSideMenu from '../LeftSideMenu';
-import Navigation from '../Navigation';
-import Content from '../Content';
-import LoadingPlaceholder from '../LoadingPlaceholder';
-import VerticalAd from '../VerticalAd';
-import Footer from '../Footer/Footer';
+import { GlobalContext } from '@components/GlobalContext';
+import NavBar from '@components/NavBar';
+import MainContainer from '@components/MainContainer';
+import LeftSideMenu from '@components/LeftSideMenu';
+import Navigation from '@components/Navigation';
+import Content from '@components/Content';
+import LoadingPlaceholder from '@components/LoadingPlaceholder';
+import VerticalAd from '@components/VerticalAd';
+import Footer from '@components/Footer';
 
 export default function Layout()
 {

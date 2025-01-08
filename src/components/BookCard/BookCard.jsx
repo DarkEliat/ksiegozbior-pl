@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Card, Image } from '@chakra-ui/react';
+import PropTypes from 'prop-types';
 
 export default function BookCard({ title, imagePath })
 {
@@ -20,3 +21,8 @@ export default function BookCard({ title, imagePath })
     </Card.Root>
   );
 }
+
+BookCard.propTypes = {
+  title: PropTypes.string.isRequired,
+  imagePath: PropTypes.string.isRequired,
+};

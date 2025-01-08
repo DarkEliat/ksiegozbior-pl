@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom';
-import { Box, Card, Flex, Heading, Image } from '@chakra-ui/react';
+import { Flex, Heading } from '@chakra-ui/react';
 
-import BookCard from '../../BookCard/BookCard';
+import BookCard from '@components/BookCard';
 
 export default function Home()
 {

@@ -12,7 +12,7 @@ export default function Navigation()
         <Text textStyle="xl">Sci-Fi</Text>
       </Link>
       <Link to="/book-categories?category=self-help">
-        <Text textStyle="xl">Self help</Text>
+        <Text textStyle="xl">Self-help</Text>
       </Link>
       <Link to="/book-categories?category=education">
         <Text textStyle="xl">Education</Text>

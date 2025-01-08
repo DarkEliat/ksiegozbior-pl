@@ -1,8 +1,10 @@
-import { Button } from '../../ui/button';
-import { Field } from '../../ui/field';
-import { Checkbox } from '../../ui/checkbox';
-import { Heading, Input, Stack } from '@chakra-ui/react';
 import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+import { Heading, Input, Stack } from '@chakra-ui/react';
+import { Button } from '@components/ui/button';
+import { Field } from '@components/ui/field';
+import { Checkbox } from '@components/ui/checkbox';
+import { createUserWithEmail } from '@db/users';
 
 export default function Register()
 {
@@ -12,7 +14,9 @@ export default function Register()
     formState: { errors },
   } = useForm();
 
-  const onSubmit = handleSubmit((data) => console.log(data));
+  const navigate = useNavigate();
+
+  const onSubmit = handleSubmit(async data => await createUserWithEmail(data, navigate));
 
   return (
     <form>
@@ -52,12 +56,12 @@ export default function Register()
           <Input {...register('street', { required: 'Ulica jest wymagana' })} variant="outline" type="text" />
         </Field>
 
-        <Field label="Numer budynku:" invalid={!!errors.building} errorText={errors.building?.message}>
-          <Input {...register('building', { required: 'Nr budynku jest wymagany' })} variant="outline" type="text" />
+        <Field label="Numer budynku:" invalid={!!errors.building} errorText={errors.buildingNo?.message}>
+          <Input {...register('buildingNo', { required: 'Nr budynku jest wymagany' })} variant="outline" type="text" />
         </Field>
 
         <Field label="Numer lokalu:">
-          <Input {...register('apartment')} variant="outline" type="text" />
+          <Input {...register('apartmentNo')} variant="outline" type="text" />
         </Field>
 
         <Field label="Kod pocztowy:" invalid={!!errors.postcode} errorText={errors.postcode?.message}>
@@ -75,9 +79,7 @@ export default function Register()
           />
         </Field>
 
-        <Button type="submit" onClick={onSubmit}>
-          Zarejestruj się!
-        </Button>
+        <Button onClick={onSubmit}>Zarejestruj się!</Button>
       </Stack>
     </form>
   );

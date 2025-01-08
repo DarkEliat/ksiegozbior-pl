@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Flex, Heading } from '@chakra-ui/react';
-import BookCard from '../../BookCard/BookCard';
-import { getBooksByCategory } from '../../../db/books';
+
+import BookCard from '@components/BookCard';
+import { getBooksByCategory } from '@db/books';
 
 const categories = ['sci-fi', 'drama', 'self-help', 'fantasy', 'education', 'religion', 'horror'];
 
@@ -15,10 +16,8 @@ export default function BookCategories()
 
   useEffect(() =>
   {
-    if (categories.includes(category))
-      getBooksByCategory(category).then(setBooks).catch(console.error);
-    else
-      setBooks([]);
+    if (categories.includes(category)) getBooksByCategory(category).then(setBooks).catch(console.error);
+    else setBooks([]);
   }, [category]);
 
   return (

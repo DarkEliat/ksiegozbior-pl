@@ -3,7 +3,7 @@ import { useContext } from 'react';
 import { IconButton } from '@chakra-ui/react';
 import { VscThreeBars } from 'react-icons/vsc';
 
-import { GlobalContext } from '../GlobalContext';
+import { GlobalContext } from '@components/GlobalContext';
 
 export default function LeftSideMenuToggleButton()
 {

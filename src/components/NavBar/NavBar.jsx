@@ -1,9 +1,9 @@
 import { Flex, Spacer } from '@chakra-ui/react';
 
-import LeftSideMenuToggleButton from '../LeftSideMenuToggleButton';
-import Logo from '../Logo';
-import BasketButton from '../BasketButton';
-import ProfileButton from '../ProfileButton';
+import LeftSideMenuToggleButton from '@components/LeftSideMenuToggleButton';
+import Logo from '@components/Logo';
+import BasketButton from '@components/BasketButton';
+import ProfileButton from '@components/ProfileButton';
 
 export default function NavBar()
 {
