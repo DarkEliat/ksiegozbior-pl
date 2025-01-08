@@ -3,10 +3,7 @@ import { db } from '../config/firebase';
 
 export async function addBook(title, author, price, stock)
 {
-  if (!title || !author || price === undefined || stock === undefined)
-  {
-    throw new Error('All book details are required');
-  }
+  if (!title || !author || price === undefined || stock === undefined) throw new Error('All book details are required');
 
   try
   {
@@ -18,9 +15,9 @@ export async function addBook(title, author, price, stock)
     });
     console.log('Dodano książkę z ID: ', docRef.id);
   }
-  catch (e)
+  catch (error)
   {
-    console.error('Błąd podczas dodawania dokumentu: ', e);
+    console.error('Błąd podczas dodawania dokumentu: ', error);
   }
 }
 
@@ -34,19 +31,15 @@ export async function getBooks()
       console.log(`${doc.id} =>`, doc.data());
     });
   }
-  catch (e)
+  catch (error)
   {
-    console.error('Błąd podczas pobierania dokumentów: ', e);
-    throw e;
+    console.error('Błąd podczas pobierania dokumentów: ', error);
   }
 }
 
 export async function updateBook(bookId, updatedData)
 {
-  if (!bookId || !updatedData)
-  {
-    throw new Error('Book ID and updated data are required');
-  }
+  if (!bookId || !updatedData) throw new Error('Book ID and updated data are required');
 
   const bookRef = doc(db, 'books', bookId);
 
@@ -55,10 +48,9 @@ export async function updateBook(bookId, updatedData)
     await updateDoc(bookRef, updatedData);
     console.log('Zaktualizowano książkę z ID: ', bookId);
   }
-  catch (e)
+  catch (error)
   {
-    console.error('Błąd podczas aktualizacji dokumentu: ', e);
-    throw e;
+    console.error('Błąd podczas aktualizacji dokumentu: ', error);
   }
 }
 
@@ -70,10 +62,7 @@ export async function deleteBook(bookId)
 
 export async function getBooksByCategory(category)
 {
-  if (!category)
-  {
-    throw new Error('Category is required');
-  }
+  if (!category) throw new Error('Category is required');
 
   try
   {
@@ -86,9 +75,8 @@ export async function getBooksByCategory(category)
     });
     return books;
   }
-  catch (e)
+  catch (error)
   {
-    console.error('Błąd podczas pobierania dokumentów: ', e);
-    throw e;
+    console.error('Błąd podczas pobierania dokumentów: ', error);
   }
 }
