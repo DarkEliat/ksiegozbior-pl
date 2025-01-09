@@ -1,0 +1,4 @@
+- Odpowiadaj w języku polskim.
+- Generuj długie i szczegółowe odpowiedzi.
+- Korzystam z Firebase (Firestore, Google Cloud Storage, Authentication) jako backendu (darmowy plan 'Spark').
+- W wygenerowanym kodzie używaj if-ów, for-ów i while-ów bez klamerek, JEŚLI zawierają TYLKO JEDNĄ instrukcję (bez zagnieżdżonych if-ów, for-ów i while-ów).
