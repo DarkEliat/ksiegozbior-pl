@@ -5,26 +5,29 @@ export default function Navigation()
 {
   return (
     <>
-      <Link to="/book-categories?category=fantasy">
-        <Text textStyle="xl">Fantasy</Text>
-      </Link>
-      <Link to="/book-categories?category=sci-fi">
-        <Text textStyle="xl">Sci-Fi</Text>
-      </Link>
-      <Link to="/book-categories?category=self-help">
-        <Text textStyle="xl">Self-help</Text>
-      </Link>
-      <Link to="/book-categories?category=education">
-        <Text textStyle="xl">Education</Text>
-      </Link>
-      <Link to="/book-categories?category=religion">
-        <Text textStyle="xl">Religion</Text>
-      </Link>
-      <Link to="/book-categories?category=drama">
-        <Text textStyle="xl">Drama</Text>
+      <Link to="/book-categories?category=fantastyka">
+        <Text textStyle="xl">Fantastyka</Text>
       </Link>
       <Link to="/book-categories?category=horror">
         <Text textStyle="xl">Horror</Text>
+      </Link>
+      <Link to="/book-categories?category=kryminal">
+        <Text textStyle="xl">Kryminał</Text>
+      </Link>
+      <Link to="/book-categories?category=literatura-piekna">
+        <Text textStyle="xl">Literatura piękna</Text>
+      </Link>
+      <Link to="/book-categories?category=naukowe">
+        <Text textStyle="xl">Naukowe</Text>
+      </Link>
+      <Link to="/book-categories?category=religijne">
+        <Text textStyle="xl">Religijne</Text>
+      </Link>
+      <Link to="/book-categories?category=rozwoj-osobisty">
+        <Text textStyle="xl">Rozwój osobisty</Text>
+      </Link>
+      <Link to="/book-categories?category=science-fiction">
+        <Text textStyle="xl">Science Fiction</Text>
       </Link>
     </>
   );

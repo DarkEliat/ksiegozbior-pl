@@ -5,7 +5,7 @@ import { Flex, Heading } from '@chakra-ui/react';
 import BookCard from '@components/BookCard';
 import { getBooksByCategory } from '@db/books';
 
-const categories = ['sci-fi', 'drama', 'self-help', 'fantasy', 'education', 'religion', 'horror'];
+const categories = ['science-fiction','kryminal', 'literatura-piekna', 'rozwoj-osobisty', 'fantastyka', 'naukowe', 'religijne', 'horror'];
 
 export default function BookCategories()
 {
