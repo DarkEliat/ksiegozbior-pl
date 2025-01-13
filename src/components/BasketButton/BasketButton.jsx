@@ -7,7 +7,7 @@ export default function BasketButton()
 {
   return (
     <Link to="/basket">
-      <IconButton colorPalette="teal" size="2xl" variant="outline" aria-label="Basket Button">
+      <IconButton colorPalette="black" borderColor="black" size="xl" variant="outline" aria-label="Basket Button">
         <BiSolidBasket />
       </IconButton>
     </Link>

@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAnalytics } from 'firebase/analytics';
+import { getAnalytics, isSupported } from 'firebase/analytics';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 
@@ -16,6 +16,14 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-export const analytics = getAnalytics(app);
 export const db = getFirestore(app);
 export const auth = getAuth(app);
+
+// Inicjalizacja Analytics tylko w przeglądarce
+let analytics;
+isSupported().then(supported =>
+{
+  if (supported) analytics = getAnalytics(app);
+  else console.warn('Firebase Analytics nie jest obsługiwany w tym środowisku.');
+});
+export { analytics };

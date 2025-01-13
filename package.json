@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "lint-staged": "lint-staged",
-    "create-component": "node ./src/scripts/createComponent.js"
+    "create-component": "node ./src/scripts/createComponent.js",
+    "db": "node --no-warnings --loader esm-module-alias/loader"
   },
   "dependencies": {
     "@chakra-ui/icons": "^2.2.4",
@@ -38,6 +39,7 @@
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.14",
+    "esm-module-alias": "^2.2.1",
     "globals": "^15.11.0",
     "husky": "^9.1.7",
     "jsdom": "^25.0.1",
@@ -57,5 +59,14 @@
     "**/*.{css,scss,md}": [
       "prettier --write"
     ]
+  },
+  "aliases": {
+    "@config": "src/config",
+    "@db": "src/db",
+    "@components": "src/components",
+    "@pages": "src/components/pages",
+    "@ui": "src/components/ui",
+    "@scripts": "src/scripts",
+    "@contexts": "src/components/contexts"
   }
 }

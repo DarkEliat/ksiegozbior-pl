@@ -29,3 +29,5 @@ build
 
 # Do not ignore `.github` folder if you use GitHub Actions or another GitHub funcitons
 !.github/
+
+.backups/

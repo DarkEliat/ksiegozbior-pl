@@ -1,26 +1,33 @@
+import { useEffect, useState } from 'react';
 import { Flex, Heading } from '@chakra-ui/react';
 
 import BookCard from '@components/BookCard';
+import { getRecommendedBooks } from '@db/books';
 
 export default function Home()
 {
+  const [books, setBooks] = useState([]);
+
+  useEffect(() =>
+  {
+    const fetchBooks = async () =>
+    {
+      const recommendedBooks = await getRecommendedBooks();
+      setBooks(recommendedBooks);
+    };
+
+    fetchBooks();
+  }, []);
+
   return (
     <Flex direction="column" justifyContent="flex-start" alignItems="stretch" gap="3vh" width="100%">
       <Heading size="5xl" alignSelf="flex-start">
         Polecane książki
       </Heading>
       <Flex direction="row" justifyContent="flex-start" flexWrap="wrap" gap="2vh" width="100%">
-        <BookCard title="Planeta Zła" imagePath="/books/PlanetaZla_RobertSheckley.png" />
-        <BookCard title="Rdza" imagePath="/books/Rdza_JakubMalecki.png" />
-        <BookCard title="Atomowe Nawyki" imagePath="/books/AtomoweNawyki_JamesClear.png" />
-        <BookCard title="Wojna Makowa" imagePath="/books/WojnaMakowa_RebeccaF.Kuang.png" />
-        <BookCard title="Wykłady z fizyki" imagePath="/books/WykladyZFizyki_JerzyBodzenta.png" />
-        <BookCard title="Włam się do mózgu" imagePath="/books/WlamSieDoMozgu_RadekKotarski.png" />
-        <BookCard
-          title="JavaScript i wzorce projektowe"
-          imagePath="/books/JavaScriptIWzorceProjektowe_SimonTimms.png"
-        />
-        <BookCard title="Sprawa Chrystusa" imagePath="/books/SprawaChrystusa_LeeStrobel.png" />
+        {books.map(book => (
+          <BookCard key={book.id} bookData={book} />
+        ))}
       </Flex>
     </Flex>
   );

@@ -6,7 +6,7 @@ export default function Logo()
 {
   return (
     <Link to="/">
-      <Image src="/LOGO.png" maxHeight={'50px'} />
+      <Image src="/img/LOGO.png" maxHeight={'50px'} />
     </Link>
   );
 }

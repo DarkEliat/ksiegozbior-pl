@@ -3,7 +3,7 @@ import { useContext } from 'react';
 import { IconButton } from '@chakra-ui/react';
 import { VscThreeBars } from 'react-icons/vsc';
 
-import { GlobalContext } from '@components/GlobalContext';
+import { GlobalContext } from '@contexts/GlobalContext';
 
 export default function LeftSideMenuToggleButton()
 {
@@ -11,10 +11,11 @@ export default function LeftSideMenuToggleButton()
 
   return (
     <IconButton
-      colorPalette="teal"
-      size="2xl"
-      variant="outline"
       onClick={() => setMenuVisible(!menuVisible)}
+      colorPalette="black"
+      borderColor="black"
+      size="xl"
+      variant="outline"
       aria-label="Left Side Menu Button"
     >
       <VscThreeBars />

@@ -5,7 +5,16 @@ import { Flex, Heading } from '@chakra-ui/react';
 import BookCard from '@components/BookCard';
 import { getBooksByCategory } from '@db/books';
 
-const categories = ['science-fiction','kryminal', 'literatura-piekna', 'rozwoj-osobisty', 'fantastyka', 'naukowe', 'religijne', 'horror'];
+const categories = [
+  'Science Fiction',
+  'Kryminał',
+  'Literatura piękna',
+  'Rozwój osobisty',
+  'Fantastyka',
+  'Naukowe',
+  'Religijne',
+  'Horror',
+];
 
 export default function BookCategories()
 {
@@ -27,7 +36,7 @@ export default function BookCategories()
       </Heading>
       <Flex direction="row" justifyContent="flex-start" flexWrap="wrap" gap="2vh" width="100%">
         {books.map(book => (
-          <BookCard key={book.id} title={book.title} imagePath={book.imagePath} />
+          <BookCard key={book.id} bookData={book} />
         ))}
       </Flex>
     </Flex>

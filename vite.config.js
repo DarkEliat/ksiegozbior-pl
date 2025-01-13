@@ -13,6 +13,7 @@ export default defineConfig({
       '@pages': path.resolve(__dirname, 'src/components/pages'),
       '@ui': path.resolve(__dirname, 'src/components/ui'),
       '@scripts': path.resolve(__dirname, 'src/scripts'),
+      '@contexts': path.resolve(__dirname, 'src/components/contexts'),
     },
   },
   build: {

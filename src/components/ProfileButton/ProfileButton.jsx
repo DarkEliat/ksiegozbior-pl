@@ -18,7 +18,7 @@ export default function ProfileButton()
 
   return (
     <Link to={isAuthenticated ? '/user-panel' : '/login'}>
-      <IconButton colorPalette="teal" size="2xl" variant="outline" aria-label="Profile Button">
+      <IconButton colorPalette="black" borderColor="black" size="xl" variant="outline" aria-label="Profile Button">
         <BiSolidUser />
       </IconButton>
     </Link>

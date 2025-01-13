@@ -29,7 +29,7 @@ export default function App()
           <Route index element={<HomePage />} />
           <Route path="/home" element={<HomePage />} />
           <Route path="/basket" element={<BasketPage />} />
-          <Route path="/book" element={<BookPage />} />
+          <Route path="/book/:id" element={<BookPage />} />
           <Route path="/book-categories" element={<BookCategoriesPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/login" element={<LoginPage />} />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Heading, Text } from '@chakra-ui/react';
+import { Heading, Stack, Text } from '@chakra-ui/react';
 
 import { auth } from '@config/firebase';
 import { Button } from '@components/ui/button';
@@ -28,14 +28,25 @@ export default function UserPanel()
   }, [navigate]);
 
   return (
-    <>
-      <Heading size="4xl" alignSelf="flex-start">
+    <Stack gap="4" align="flex-start">
+      <Heading size="4xl">
         Panel użytkownika{' '}
         <Text as="span" fontStyle="italic">
           {user?.firstName} {user?.lastName}
         </Text>
       </Heading>
-      <Button onClick={logoutUser}>Wyloguj</Button>
-    </>
+      <Button
+        onClick={logoutUser}
+        color="white"
+        backgroundColor="gray.600"
+        size="lg"
+        variant="outline"
+        padding="10px"
+        aria-label="Buy this book!"
+        _hover={{ backgroundColor: 'gray.500' }}
+      >
+        Wyloguj się!
+      </Button>
+    </Stack>
   );
 }

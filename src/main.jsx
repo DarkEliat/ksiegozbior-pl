@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 
 import { Provider as ChakraProvider } from '@components/ui/provider';
 
-import { GlobalContextProvider } from '@components/GlobalContext';
+import { GlobalContextProvider } from '@contexts/GlobalContext';
 import App from './App.jsx';
 
 import './index.css';
@@ -12,11 +12,7 @@ import './index.css';
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ChakraProvider>
-      <BrowserRouter
-        future={{
-          v7_relativeSplatPath: true,
-        }}
-      >
+      <BrowserRouter future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
         <GlobalContextProvider>
           <App />
         </GlobalContextProvider>

@@ -7,7 +7,8 @@
       "@components/*": ["src/components/*"],
       "@pages/*": ["src/components/pages/*"],
       "@ui/*": ["src/components/ui/*"],
-      "@scripts/*": ["src/scripts/*"]
+      "@scripts/*": ["src/scripts/*"],
+      "@contexts/*": ["src/components/contexts/*"]
     }
   }
 }

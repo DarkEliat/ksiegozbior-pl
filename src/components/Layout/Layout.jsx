@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom';
 
 import { Container, Flex } from '@chakra-ui/react';
 
-import { GlobalContext } from '@components/GlobalContext';
+import { GlobalContext } from '@contexts/GlobalContext';
 import NavBar from '@components/NavBar';
 import MainContainer from '@components/MainContainer';
 import LeftSideMenu from '@components/LeftSideMenu';
