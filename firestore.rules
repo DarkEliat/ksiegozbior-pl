@@ -2,18 +2,64 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // This rule allows anyone with your Firestore database reference to view, edit,
-    // and delete all data in your Firestore database. It is useful for getting
-    // started, but it is configured to expire after 30 days because it
-    // leaves your app open to attackers. At that time, all client
-    // requests to your Firestore database will be denied.
-    //
-    // Make sure to write security rules for your app before that time, or else
-    // all client requests to your Firestore database will be denied until you Update
-    // your rules
-    match /{document=**} {
-      allow read, write: if request.time < timestamp.date(2024, 1, 31);
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user is the owner of the document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Books collection - public read, authenticated write
+    match /books/{bookId} {
+      // Anyone can read books
+      allow read: if true;
+      
+      // Only authenticated users can create/update/delete books
+      // In production, you might want to restrict this to admins only
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Users collection - users can only access their own data
+    match /users/{userId} {
+      // Users can read their own data
+      // Admins can read any user data
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Users can create their own profile during registration
+      // Users can update their own data
+      // Admins can update any user data
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isOwner(userId) || isAdmin();
+      
+      // Only admins can delete users
+      allow delete: if isAdmin();
+    }
+    
+    // Orders collection - users can only access their own orders
+    match /orders/{orderId} {
+      // Users can read their own orders
+      // Admins can read any order
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      
+      // Users can create orders (must set userId to their own UID)
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      
+      // Users can update their own orders
+      // Admins can update any order
+      allow update: if isOwner(resource.data.userId) || isAdmin();
+      
+      // Only admins can delete orders
+      allow delete: if isAdmin();
     }
   }
 }

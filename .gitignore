@@ -27,6 +27,11 @@ build
 # Firebase
 .firebase/
 
+# Environment variables
+.env
+.env.local
+.env.*.local
+
 # Do not ignore `.github` folder if you use GitHub Actions or another GitHub funcitons
 !.github/
 
